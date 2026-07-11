@@ -1,0 +1,206 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="TravelReport" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8c2a5263-d934-4767-875c-f2f6fb34dd10">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="TravelDBAdapter"/>
+	<style name="Table_TH" mode="Opaque" backcolor="#9AD9DB">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#9AD9DB">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<dataset name="ExpensesDataset" uuid="fa2972c8-85d9-4e98-b799-50e5eeff876e">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="TravelDBAdapter"/>
+		<parameter name="expenseTripID" class="java.lang.Integer"/>
+		<query language="SQL"><![CDATA[SELECT expenseID, description, amount FROM expenses WHERE tripID = $P{expenseTripID}]]></query>
+		<field name="expenseID" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="expenseID"/>
+			<property name="com.jaspersoft.studio.field.label" value="expenseID"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="expenses"/>
+		</field>
+		<field name="description" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="description"/>
+			<property name="com.jaspersoft.studio.field.label" value="description"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="expenses"/>
+		</field>
+		<field name="amount" class="java.lang.Double">
+			<property name="com.jaspersoft.studio.field.name" value="amount"/>
+			<property name="com.jaspersoft.studio.field.label" value="amount"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="expenses"/>
+		</field>
+	</dataset>
+	<dataset name="ActivitiesDataset" uuid="eed32744-feb8-49e6-a903-5fe297b756bd">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="TravelDBAdapter"/>
+		<parameter name="chartTripID" class="java.lang.Integer"/>
+		<query language="SQL"><![CDATA[SELECT activityName, votes 
+FROM activities 
+WHERE tripID = $P{chartTripID} 
+  AND activityName IS NOT NULL 
+  AND activityName != '0' 
+  AND activityName != '']]></query>
+		<field name="activityName" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="activityName"/>
+			<property name="com.jaspersoft.studio.field.label" value="activityName"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="activities"/>
+		</field>
+		<field name="votes" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="votes"/>
+			<property name="com.jaspersoft.studio.field.label" value="votes"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="activities"/>
+		</field>
+	</dataset>
+	<parameter name="tripID" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT * FROM trips WHERE tripID = $P{tripID}]]></query>
+	<field name="tripID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="tripID"/>
+		<property name="com.jaspersoft.studio.field.label" value="tripID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="trips"/>
+	</field>
+	<field name="tripName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tripName"/>
+		<property name="com.jaspersoft.studio.field.label" value="tripName"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="trips"/>
+	</field>
+	<field name="destination" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="destination"/>
+		<property name="com.jaspersoft.studio.field.label" value="destination"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="trips"/>
+	</field>
+	<field name="budget" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="budget"/>
+		<property name="com.jaspersoft.studio.field.label" value="budget"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="trips"/>
+	</field>
+	<field name="participantCount" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="participantCount"/>
+		<property name="com.jaspersoft.studio.field.label" value="participantCount"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="trips"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="94" splitType="Stretch">
+		<element kind="staticText" uuid="e0481b7a-9b83-490b-9fb3-81b2ba54ef86" x="80" y="20" width="400" height="30" markup="none" fontName="Britannic Bold" fontSize="28.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[TrailMix Travel Coordinator ]]></text>
+		</element>
+		<element kind="staticText" uuid="e69b5b6f-7ff8-49f2-b6f4-eb1479be54f4" x="180" y="50" width="200" height="30" fontName="Candara Light" fontSize="20.0" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Trip Summary Report]]></text>
+		</element>
+		<element kind="line" uuid="6486f452-d72a-4ecb-8981-bb65686622f0" x="-20" y="84" width="595" height="1">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<pen lineStyle="Solid" lineColor="#000000"/>
+		</element>
+	</title>
+	<pageHeader height="141" splitType="Stretch">
+		<element kind="textField" uuid="b6592209-6453-48b4-8db1-2364c399b222" x="180" y="10" width="180" height="20" vTextAlign="Middle">
+			<expression><![CDATA[$F{tripName}]]></expression>
+		</element>
+		<element kind="staticText" uuid="d6b0e5bc-8a7e-4b9f-ba5c-9c90dc146e29" x="80" y="10" width="80" height="20" fontSize="12.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Trip Name]]></text>
+		</element>
+		<element kind="staticText" uuid="c6b0e5bc-8a7e-4b9f-ba5c-9c90dc146e30" x="80" y="70" width="80" height="20" fontSize="12.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Destination]]></text>
+		</element>
+		<element kind="textField" uuid="c6592209-6453-48b4-8db1-2364c399b333" x="180" y="70" width="180" height="20" vTextAlign="Middle">
+			<expression><![CDATA[$F{destination}]]></expression>
+		</element>
+		<element kind="staticText" uuid="b6b0e5bc-8a7e-4b9f-ba5c-9c90dc146e31" x="80" y="100" width="80" height="20" fontSize="12.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Budget ($)]]></text>
+		</element>
+		<element kind="textField" uuid="d6592209-6453-48b4-8db1-2364c399b444" x="180" y="100" width="120" height="20" pattern="¤ #,##0.00" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[$F{budget}]]></expression>
+		</element>
+		<element kind="staticText" uuid="e7b0e5bc-8a7e-4b9f-ba5c-9c90dc146e28" x="80" y="40" width="80" height="20" fontSize="12.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Trip ID]]></text>
+		</element>
+		<element kind="textField" uuid="a6592209-6453-48b4-8db1-2364c399b111" x="180" y="40" width="80" height="20" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[$F{tripID}]]></expression>
+		</element>
+	</pageHeader>
+	<columnHeader splitType="Stretch"/>
+	<detail>
+		<band height="164" splitType="Stretch">
+			<element kind="component" uuid="ae914958-eb3c-4969-921f-68d29b55b191" mode="Transparent" x="50" y="50" width="439" height="100" forecolor="#000000" backcolor="#FFFFFF">
+				<component kind="table">
+					<datasetRun uuid="7af56b77-9765-4be1-86aa-123fd7584fb0" subDataset="ExpensesDataset">
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						<parameter name="expenseTripID">
+							<expression><![CDATA[$P{tripID}]]></expression>
+						</parameter>
+					</datasetRun>
+					<column kind="single" uuid="56abb2e1-f5fe-4443-956b-b9bac8daf9e8" width="81">
+						<columnHeader height="30" rowSpan="1" style="Table_CH">
+							<element kind="staticText" uuid="22d15151-74fe-4697-b2e8-5ed9e4acde95" x="0" y="0" width="81" height="30" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+								<text><![CDATA[Expense ID]]></text>
+							</element>
+						</columnHeader>
+						<detailCell height="30" style="Table_TD">
+							<element kind="textField" uuid="5e6bfd33-15f0-4d9d-97c7-9d2a83099c16" x="0" y="0" width="81" height="30" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+								<expression><![CDATA[$F{expenseID}]]></expression>
+							</element>
+						</detailCell>
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+					</column>
+					<column kind="single" uuid="145f5545-ec80-4f4d-af37-696691cb50ce" width="240">
+						<columnHeader height="30" rowSpan="1" style="Table_CH">
+							<element kind="staticText" uuid="30b493d6-f479-48df-8f83-ad0659e9c2c3" x="0" y="0" width="240" height="30" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+								<text><![CDATA[Description]]></text>
+							</element>
+						</columnHeader>
+						<detailCell height="30" style="Table_TD">
+							<element kind="textField" uuid="8f5bd687-50f7-4a1d-b496-eb0848c758b4" x="0" y="0" width="240" height="30" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+								<expression><![CDATA[$F{description}]]></expression>
+							</element>
+						</detailCell>
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+					</column>
+					<column kind="single" uuid="51a36970-a7fe-465d-ac7a-2542318723c8" width="118">
+						<columnHeader height="30" rowSpan="1" style="Table_CH">
+							<element kind="staticText" uuid="131b4fdf-855d-4c95-baaf-91d5b79b6bc3" x="0" y="0" width="118" height="30" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+								<text><![CDATA[Amount]]></text>
+							</element>
+						</columnHeader>
+						<detailCell height="30" style="Table_TD">
+							<element kind="textField" uuid="441c79b7-244e-4005-953e-11dc45700bc4" x="0" y="0" width="118" height="30" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+								<expression><![CDATA[$F{amount}]]></expression>
+							</element>
+						</detailCell>
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+					</column>
+				</component>
+				<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+				<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+				<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+				<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+				<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+			</element>
+			<element kind="staticText" uuid="bb2e4c88-b9f5-4a46-be1b-657ecde546dc" x="3" y="20" width="548" height="30" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Trip Expenses ($)]]></text>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="10" splitType="Stretch"/>
+	<pageFooter splitType="Stretch"/>
+	<summary splitType="Stretch"/>
+</jasperReport>
