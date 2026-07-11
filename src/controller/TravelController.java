@@ -419,31 +419,30 @@ public class TravelController implements ActionListener {
     try {
         java.sql.Connection conn = DatabaseConnection.getConnection();
         
-        // 1. Load the pre-compiled .jasper file
-        // Ensure TravelReport.jasper is in your project resources/ folder
-        java.io.File reportFile = new java.io.File("reports/TravelReport.jasper");
+        //load the pre-compiled .jasper file
+        java.io.InputStream reportStream = getClass().getResourceAsStream("/reports/TravelReport.jasper");
         
-        if (!reportFile.exists()) {
-            throw new Exception("Report file not found! Ensure TravelReport.jasper is in the resources folder.");
+        if (reportStream == null) {
+            throw new Exception("Report file not found! Ensure TravelReport.jasper is in the reports folder.");
         }
-        java.io.InputStream reportStream = new java.io.FileInputStream(reportFile);
-        // 2. Load the report object directly
+        
+        //load the report object directly
         net.sf.jasperreports.engine.JasperReport jasperReport = 
             (net.sf.jasperreports.engine.JasperReport) net.sf.jasperreports.engine.util.JRLoader.loadObject(reportStream);
         
-        // 3. Create parameters
+        //create parameters
         java.util.Map<String, Object> parameters = new java.util.HashMap<>();
         parameters.put("tripID", tripID);
         
-        // 4. Fill the report using the pre-compiled layout
+        //fill the report using the pre-compiled layout
         net.sf.jasperreports.engine.JasperPrint print = 
             net.sf.jasperreports.engine.JasperFillManager.fillReport(jasperReport, parameters, conn);
         
-        // 5. Display the viewer
+        //display the viewer
         net.sf.jasperreports.view.JasperViewer.viewReport(print, false);
             
     } catch (Exception ex) {
-        // Print the full stack trace to the NetBeans output console for debugging
+        //print the full stack trace to the NetBeans output console for debugging
         ex.printStackTrace(); 
         JOptionPane.showMessageDialog(null, "Could not open the report engine: " + ex.getMessage(), "Report Error", JOptionPane.ERROR_MESSAGE);
     }
