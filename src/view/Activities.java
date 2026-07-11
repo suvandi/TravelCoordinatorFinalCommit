@@ -15,7 +15,7 @@ public class Activities extends JFrame {
     public DefaultTableModel tableModel;
 
     public Activities() {
-        setTitle("Trip Activities and Voting");
+        setTitle("TrailMix: Trip Activities and Voting");
         setSize(550, 550);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -44,7 +44,7 @@ public class Activities extends JFrame {
         panelContext.add(panelFields);
 
         //live activity table to see descriptions and vote counts
-        String[] columns = {"Activity ID", "Activity Name", "Cost (LKR)", "Current Votes"};
+        String[] columns = {"Activity ID", "Activity Name", "Cost ($)", "Current Votes"};
         tableModel = new DefaultTableModel(columns, 0);
         tableActivities = new JTable(tableModel);
         JScrollPane scrollPane = new JScrollPane(tableActivities);

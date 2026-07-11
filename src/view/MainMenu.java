@@ -10,7 +10,7 @@ public class MainMenu extends JFrame{
 
     public MainMenu(){
         //set UI properties
-        setTitle("Main Navigation");
+        setTitle("TrailMix: Main Navigation");
         setSize(400, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -18,7 +18,7 @@ public class MainMenu extends JFrame{
 
         btnInputUI= new JButton("1. Plan a new trip");
         btnDashboardUI= new JButton("2. View live dashboard");
-        btnTransactionsUI= new JButton("3. Log expenses and activities");
+        btnTransactionsUI= new JButton("3. Add expenses and activities");
 
         //button font styles
         btnInputUI.setFont(new Font("Arial", Font.BOLD, 14));

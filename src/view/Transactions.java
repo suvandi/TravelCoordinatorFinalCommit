@@ -12,7 +12,7 @@ public class Transactions extends JFrame {
     public JLabel lblActiveTripName;
 
     public Transactions() {
-        setTitle("Trip Management");
+        setTitle("TrailMix: Trip Management");
         setSize(500, 530);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); //closes only transactions UI
         setLocationRelativeTo(null);

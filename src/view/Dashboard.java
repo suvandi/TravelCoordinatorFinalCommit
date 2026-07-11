@@ -16,7 +16,7 @@ public class Dashboard extends JFrame {
 
     public Dashboard() {
         //set properties
-        setTitle("Active Group Tracking");
+        setTitle("TrailMix: Active Group Tracking");
         setSize(800, 400);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); //close only this UI 
         setLocationRelativeTo(null);

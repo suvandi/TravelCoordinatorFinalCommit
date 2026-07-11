@@ -11,7 +11,7 @@ public class AddTrip extends JFrame {
     public JButton btnSaveTrip, btnBack;
 
     public AddTrip() {
-        setTitle("Register Group Trip");
+        setTitle("TrailMix: Register Group Trip");
         setSize(400, 300);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
