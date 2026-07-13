@@ -16,7 +16,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 
-public class TravelController implements ActionListener {
+public class TravelController implements ActionListener { //interface for multiple interfaces
     private final MainMenu mainMenu;
     private final AddTrip addTripFrame;
     private final Dashboard dashboardFrame;
@@ -43,7 +43,7 @@ public class TravelController implements ActionListener {
         
         refreshDashboardTable();
         
-        //add window listeners to catch native window close 'X' clicks smoothly
+        //add window listeners to catch native window close 'X' clicks smoothly - polymorphism 
         this.addTripFrame.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosing(java.awt.event.WindowEvent e){
